@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Eventos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding events-content">
+  <ion-list lines="none" class="events-list">
+    <ion-card *ngFor="let event of eventsList" class="event-card" color="light">
+      <div class="image-container">
+        <img [src]="event.image" [alt]="event.title" class="event-image" />
+        <div class="date-badge" color="secondary">
+          <ion-text color="secondary-contrast">
+            {{ event.date | date: 'dd' }}<br>
+            <small>{{ event.date | date: 'MMM' }}</small>
+          </ion-text>
+        </div>
+      </div>
+      
+      <ion-card-header class="event-header">
+        <ion-card-subtitle class="event-location">
+          <ion-icon name="location-outline" class="location-icon"></ion-icon>
+          {{ event.location }}
+        </ion-card-subtitle>
+        <ion-card-title class="event-title">{{ event.title }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content class="event-content">
+        <p class="event-description">{{ event.description }}</p>
+        
+        <div class="event-actions">
+          <ion-button fill="solid" color="tertiary" expand="block" class="details-button">
+            <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+            Ver detalles
+          </ion-button>
+          
+          <div class="event-interactions">
+            <ion-button fill="clear" size="small" color="medium">
+              <ion-icon name="heart-outline"></ion-icon>
+            </ion-button>
+            <ion-button fill="clear" size="small" color="medium">
+              <ion-icon name="share-social-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+</ion-content>

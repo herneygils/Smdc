@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Directorio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="phonebook-content">
+  
+  <!-- Barra de búsqueda compacta -->
+  <div class="search-section">
+    <ion-searchbar 
+      placeholder="Buscar contacto..." 
+      (ionInput)="filtrarContactos($event)"
+      class="compact-searchbar">
+    </ion-searchbar>
+  </div>
+
+  <!-- Sección de Emergencia Compacta -->
+  <div *ngIf="tieneContactosEmergencia()" class="emergency-section">
+    <div class="compact-section-label">
+      <ion-icon name="warning" color="danger"></ion-icon>
+      <span>EMERGENCIA</span>
+    </div>
+    
+    <div class="compact-grid">
+      <ion-card *ngFor="let contacto of getContactosEmergencia()" class="compact-emergency-card">
+        <div class="compact-emergency-content">
+          <div class="emergency-icon-badge">
+            <ion-icon name="alert-circle"></ion-icon>
+          </div>
+          <div class="emergency-main">
+            <h3 class="emergency-name">{{ contacto.nombre }}</h3>
+            <div class="emergency-phone">{{ contacto.telefono }}</div>
+            <p class="emergency-desc">{{ contacto.descripcion }}</p>
+          </div>
+          <ion-button 
+            fill="solid" 
+            color="danger" 
+            size="small"
+            (click)="onLlamar(contacto.telefono)"
+            class="compact-call-btn">
+            <ion-icon name="call" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Sección de Contactos Compacta -->
+  <div *ngIf="tieneContactosNormales()" class="contacts-section">
+    <div class="compact-section-label">
+      <ion-icon name="people" color="primary"></ion-icon>
+      <span>CONTACTOS</span>
+    </div>
+
+    <div class="compact-grid">
+      <ion-card *ngFor="let contacto of getContactosNormales()" class="compact-contact-card">
+        <div class="compact-contact-content">
+          <img 
+            [src]="contacto.foto || 'assets/img/default-avatar.png'" 
+            [alt]="contacto.nombre"
+            class="compact-avatar">
+          
+          <div class="contact-details">
+            <div class="contact-main-info">
+              <h4 class="contact-name">{{ contacto.nombre }}</h4>
+              <span class="contact-role">{{ contacto.cargo }}</span>
+            </div>
+            <p class="compact-desc">{{ contacto.descripcion }}</p>
+            <div class="contact-phone">{{ contacto.telefono }}</div>
+          </div>
+
+          <div class="compact-actions">
+            <ion-button 
+              fill="clear" 
+              color="primary" 
+              size="small"
+              (click)="onLlamar(contacto.telefono)"
+              class="action-icon">
+              <ion-icon name="call" slot="icon-only"></ion-icon>
+            </ion-button>
+            <ion-button 
+              fill="clear" 
+              color="medium" 
+              size="small"
+              (click)="onMensaje(contacto.telefono)"
+              class="action-icon">
+              <ion-icon name="chatbubble" slot="icon-only"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+      </ion-card>
+    </div>
+  </div>
+
+  <!-- Estado vacío compacto -->
+  <div *ngIf="!tieneContactosEmergencia() && !tieneContactosNormales()" class="compact-empty-state">
+    <ion-icon name="search-outline" class="empty-icon"></ion-icon>
+    <h4>No se encontraron contactos</h4>
+    <p>Intenta con otros términos</p>
+  </div>
+
+</ion-content>

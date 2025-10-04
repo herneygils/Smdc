@@ -1,0 +1,117 @@
+<app-menu></app-menu>
+<div class="ion-page" id="main-content">
+  <ion-header [translucent]="true">
+    <ion-toolbar color="primary">
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+      <ion-title>Inicio</ion-title>
+      <ion-buttons slot="end">
+        <ion-button>
+          <ion-icon name="notifications-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding home-content">
+    <!-- Evento Principal Destacado -->
+    <ion-card class="featured-event-card" color="light">
+      <div class="image-container">
+        <img [src]="mainEventImage" alt="Marcha por la Igualdad" class="featured-image" />
+        <div class="featured-badge" color="secondary">
+          <ion-text color="secondary-contrast">Destacado</ion-text>
+        </div>
+      </div>
+      
+      <ion-card-header class="featured-header">
+        <ion-card-subtitle class="featured-subtitle">
+          <ion-icon name="star-outline" class="featured-icon"></ion-icon>
+          Evento Principal
+        </ion-card-subtitle>
+        <ion-card-title class="featured-title">
+          Marcha por la Igualdad en el Centro de Bogotá
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content class="featured-content">
+        <p class="featured-description">
+          Únete a la marcha más importante del año por los derechos igualitarios. 
+          Una celebración de diversidad y unidad en el corazón de la ciudad.
+        </p>
+        
+        <div class="featured-details">
+          <div class="detail-item">
+            <ion-icon name="calendar-outline" color="primary"></ion-icon>
+            <span>28 de Junio 2025</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="time-outline" color="primary"></ion-icon>
+            <span>2:00 PM - 6:00 PM</span>
+          </div>
+          <div class="detail-item">
+            <ion-icon name="location-outline" color="primary"></ion-icon>
+            <span>Centro de Bogotá</span>
+          </div>
+        </div>
+
+        <ion-button expand="block" color="primary" class="featured-button">
+          <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+          Ver Detalles del Evento
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Sección de Próximos Eventos -->
+    <div class="upcoming-events-section">
+      <div class="section-header">
+        <h2 class="section-title">Próximos Eventos</h2>
+        <ion-button fill="clear" color="tertiary" size="small" routerLink="/tabs/events">
+          Ver todos
+          <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="upcoming-events-list">
+        <ion-card *ngFor="let event of upcomingEvents" class="upcoming-event-card" color="light">
+          <div class="event-image-container">
+            <img [src]="event.image" [alt]="event.title" class="event-thumbnail" />
+            <div class="event-date-badge" color="tertiary">
+              <ion-text color="tertiary-contrast">
+                {{ getDay(event.date) }}<br>
+                <small>{{ getMonth(event.date) }}</small>
+              </ion-text>
+            </div>
+          </div>
+          
+          <ion-card-header class="upcoming-event-header">
+            <ion-card-subtitle class="event-time">
+              <ion-icon name="time-outline"></ion-icon>
+              {{ event.time }}
+            </ion-card-subtitle>
+            <ion-card-title class="event-title">{{ event.title }}</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content class="upcoming-event-content">
+            <div class="event-location">
+              <ion-icon name="location-outline"></ion-icon>
+              {{ event.location }}
+            </div>
+            
+            <div class="event-actions">
+              <ion-button fill="solid" color="secondary" size="small">
+                <ion-icon name="calendar-outline" slot="start"></ion-icon>
+                Interesado
+              </ion-button>
+              <ion-button fill="clear" size="small" color="medium">
+                <ion-icon name="share-social-outline"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+
+  </ion-content>
+  <app-footer></app-footer>
+</div>

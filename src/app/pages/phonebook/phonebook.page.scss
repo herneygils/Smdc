@@ -1,0 +1,289 @@
+// phonebook.page.scss - COMPACTO Y PROFESIONAL
+.phonebook-content {
+  --background: var(--ion-background-color);
+  padding: 8px 0 16px;
+}
+
+// Búsqueda compacta
+.search-section {
+  padding: 12px 16px 8px;
+  
+  .compact-searchbar {
+    --border-radius: 10px;
+    --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    --background: var(--ion-card-background);
+  }
+}
+
+// Etiquetas de sección compactas
+.compact-section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--ion-text-color-step-600);
+  
+  ion-icon {
+    font-size: 14px;
+  }
+}
+
+// Grid compacto
+.compact-grid {
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+// Tarjeta de Emergencia Compacta
+.compact-emergency-card {
+  margin: 0;
+  border-radius: 12px;
+  border-left: 4px solid var(--ion-color-danger);
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.05) 0%, rgba(220, 53, 69, 0.02) 100%);
+  
+  .compact-emergency-content {
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    
+    .emergency-icon-badge {
+      background: var(--ion-color-danger);
+      border-radius: 8px;
+      padding: 8px;
+      flex-shrink: 0;
+      
+      ion-icon {
+        font-size: 16px;
+        color: white;
+      }
+    }
+    
+    .emergency-main {
+      flex: 1;
+      
+      .emergency-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ion-color-danger);
+        margin: 0 0 4px;
+        line-height: 1.2;
+      }
+      
+      .emergency-phone {
+        font-size: 20px;
+        font-weight: 800;
+        color: var(--ion-text-color);
+        margin: 0 0 6px;
+      }
+      
+      .emergency-desc {
+        font-size: 12px;
+        color: var(--ion-text-color-step-600);
+        margin: 0;
+        line-height: 1.3;
+      }
+    }
+    
+    .compact-call-btn {
+      --border-radius: 8px;
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin: 0;
+      flex-shrink: 0;
+      
+      ion-icon {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+// Tarjeta de Contacto Compacta
+.compact-contact-card {
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid var(--ion-color-step-150);
+  --background: var(--ion-card-background);
+  transition: all 0.2s ease;
+  
+  &:active {
+    transform: scale(0.995);
+    border-color: var(--ion-color-primary);
+  }
+  
+  .compact-contact-content {
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    
+    .compact-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid var(--ion-color-step-200);
+      flex-shrink: 0;
+    }
+    
+    .contact-details {
+      flex: 1;
+      min-width: 0;
+      
+      .contact-main-info {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 6px;
+        flex-wrap: wrap;
+        
+        .contact-name {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--ion-text-color);
+          margin: 0;
+          line-height: 1.2;
+        }
+        
+        .contact-role {
+          font-size: 12px;
+          color: var(--ion-color-primary);
+          font-weight: 500;
+          background: rgba(var(--ion-color-primary-rgb), 0.1);
+          padding: 2px 6px;
+          border-radius: 4px;
+        }
+      }
+      
+      .compact-desc {
+        font-size: 13px;
+        color: var(--ion-text-color-step-600);
+        margin: 0 0 8px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      
+      .contact-phone {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ion-text-color);
+        font-family: monospace;
+      }
+    }
+    
+    .compact-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+      
+      .action-icon {
+        --padding-start: 6px;
+        --padding-end: 6px;
+        margin: 0;
+        --border-radius: 6px;
+        
+        ion-icon {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
+
+// Estado vacío compacto
+.compact-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  
+  .empty-icon {
+    font-size: 48px;
+    color: var(--ion-text-color-step-300);
+    margin-bottom: 12px;
+  }
+  
+  h4 {
+    color: var(--ion-text-color);
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  
+  p {
+    color: var(--ion-text-color-step-600);
+    margin: 0;
+    font-size: 13px;
+  }
+}
+
+// Modo oscuro optimizado
+@media (prefers-color-scheme: dark) {
+  .compact-searchbar {
+    --box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .compact-contact-card {
+    border-color: var(--ion-color-step-300);
+    background: var(--ion-card-background);
+  }
+  
+  .compact-emergency-card {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+  }
+}
+
+// Responsive mejorado
+@media (max-width: 480px) {
+  .phonebook-content {
+    padding: 6px 0 12px;
+  }
+  
+  .search-section {
+    padding: 10px 12px 6px;
+  }
+  
+  .compact-grid {
+    padding: 0 12px;
+    gap: 6px;
+  }
+  
+  .compact-contact-content,
+  .compact-emergency-content {
+    padding: 14px !important;
+    gap: 10px !important;
+  }
+  
+  .compact-avatar {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  
+  .contact-main-info {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 4px !important;
+  }
+}
+
+// Efectos hover para desktop
+@media (min-width: 768px) {
+  .compact-contact-card:hover {
+    border-color: var(--ion-color-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+  }
+  
+  .compact-emergency-card:hover {
+    box-shadow: 0 2px 12px rgba(220, 53, 69, 0.2);
+  }
+}

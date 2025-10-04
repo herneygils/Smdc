@@ -1,2 +1,183 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+// variables.scss - Tema optimizado para legibilidad
+
+:root {
+  // Modo claro - Contraste garantizado
+  --ion-color-primary: #6A1B9A;
+  --ion-color-primary-rgb: 106, 27, 154;
+  --ion-color-primary-contrast: #FFFFFF;  // Blanco sobre púrpura
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5d1888;
+  --ion-color-primary-tint: #7932a4;
+
+  --ion-color-secondary: #C2185B;
+  --ion-color-secondary-rgb: 194, 24, 91;
+  --ion-color-secondary-contrast: #FFFFFF;  // Blanco sobre rosa
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #ab1550;
+  --ion-color-secondary-tint: #c82f6b;
+
+  --ion-color-tertiary: #0288D1;
+  --ion-color-tertiary-rgb: 2, 136, 209;
+  --ion-color-tertiary-contrast: #FFFFFF;  // Blanco sobre azul
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0278b8;
+  --ion-color-tertiary-tint: #1b94d6;
+
+  --ion-color-success: #2E7D32;
+  --ion-color-success-rgb: 46, 125, 50;
+  --ion-color-success-contrast: #FFFFFF;  // Blanco sobre verde
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #286e2c;
+  --ion-color-success-tint: #438a47;
+
+  --ion-color-warning: #F57C00;
+  --ion-color-warning-rgb: 245, 124, 0;
+  --ion-color-warning-contrast: #000000;  // Negro sobre naranja
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d86d00;
+  --ion-color-warning-tint: #f6891a;
+
+  --ion-color-danger: #D32F2F;
+  --ion-color-danger-rgb: 211, 47, 47;
+  --ion-color-danger-contrast: #FFFFFF;  // Blanco sobre rojo
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #ba2929;
+  --ion-color-danger-tint: #d74444;
+
+  // Colores de fondo y texto - ALTO CONTRASTE
+  --ion-background-color: #FFFBFE;
+  --ion-background-color-rgb: 255, 251, 254;
+  --ion-text-color: #1A1A1A;  // Casi negro - máximo contraste
+  --ion-text-color-rgb: 26, 26, 26;
+  
+  // Textos específicos
+  --ion-text-color-step-800: #1A1A1A;    // Texto principal
+  --ion-text-color-step-650: #424242;    // Texto secundario
+  --ion-text-color-step-500: #757575;    // Texto terciario/deshabilitado
+  --ion-text-color-step-300: #BDBDBD;    // Bordes y separadores
+  --ion-text-color-step-150: #E0E0E0;    // Fondos muy claros
+  
+  // Componentes
+  --ion-item-background: #FFFFFF;
+  --ion-card-background: #FFFFFF;
+  --ion-toolbar-background: #FFFFFF;
+  --ion-tab-bar-background: #FFFFFF;
+  --ion-card-color: #1A1A1A;  // Texto en cards
+  
+  // Estados de items
+  --ion-item-color: #1A1A1A;
+  --ion-item-color-activated: #1A1A1A;
+  --ion-item-color-hover: #1A1A1A;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    // Modo oscuro - Contraste garantizado
+    --ion-color-primary: #BB86FC;
+    --ion-color-primary-rgb: 187, 134, 252;
+    --ion-color-primary-contrast: #000000;  // Negro sobre lavanda
+    --ion-color-primary-contrast-rgb: 0, 0, 0;
+    --ion-color-primary-shade: #a576de;
+    --ion-color-primary-tint: #c292fc;
+
+    --ion-color-secondary: #FF79A8;
+    --ion-color-secondary-rgb: 255, 121, 168;
+    --ion-color-secondary-contrast: #000000;  // Negro sobre rosa
+    --ion-color-secondary-contrast-rgb: 0, 0, 0;
+    --ion-color-secondary-shade: #e06a94;
+    --ion-color-secondary-tint: #ff86b1;
+
+    --ion-color-tertiary: #03DAC6;
+    --ion-color-tertiary-rgb: 3, 218, 198;
+    --ion-color-tertiary-contrast: #000000;  // Negro sobre cian
+    --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+    --ion-color-tertiary-shade: #03c0ae;
+    --ion-color-tertiary-tint: #1cdecc;
+
+    --ion-color-success: #66BB6A;
+    --ion-color-success-rgb: 102, 187, 106;
+    --ion-color-success-contrast: #000000;  // Negro sobre verde
+    --ion-color-success-contrast-rgb: 0, 0, 0;
+    --ion-color-success-shade: #5aa55d;
+    --ion-color-success-tint: #75c279;
+
+    --ion-color-warning: #FFB74D;
+    --ion-color-warning-rgb: 255, 183, 77;
+    --ion-color-warning-contrast: #000000;  // Negro sobre amarillo
+    --ion-color-warning-contrast-rgb: 0, 0, 0;
+    --ion-color-warning-shade: #e0a144;
+    --ion-color-warning-tint: #ffbe5f;
+
+    --ion-color-danger: #EF5350;
+    --ion-color-danger-rgb: 239, 83, 80;
+    --ion-color-danger-contrast: #000000;  // Negro sobre rojo claro
+    --ion-color-danger-contrast-rgb: 0, 0, 0;
+    --ion-color-danger-shade: #d24947;
+    --ion-color-danger-tint: #f16462;
+
+    // Fondos y texto - ALTO CONTRASTE
+    --ion-background-color: #121212;
+    --ion-background-color-rgb: 18, 18, 18;
+    --ion-text-color: #FFFFFF;  // Blanco puro - máximo contraste
+    --ion-text-color-rgb: 255, 255, 255;
+    
+    // Textos específicos oscuros
+    --ion-text-color-step-800: #FFFFFF;    // Texto principal
+    --ion-text-color-step-650: #E0E0E0;    // Texto secundario
+    --ion-text-color-step-500: #9E9E9E;    // Texto terciario/deshabilitado
+    --ion-text-color-step-300: #616161;    // Bordes y separadores
+    --ion-text-color-step-150: #424242;    // Fondos medios
+    
+    // Componentes oscuros
+    --ion-item-background: #1E1E1E;
+    --ion-card-background: #1E1E1E;
+    --ion-toolbar-background: #1E1E1E;
+    --ion-tab-bar-background: #1E1E1E;
+    --ion-card-color: #FFFFFF;  // Texto en cards
+    
+    // Estados de items oscuros
+    --ion-item-color: #FFFFFF;
+    --ion-item-color-activated: #FFFFFF;
+    --ion-item-color-hover: #FFFFFF;
+  }
+}
+
+// Estilos adicionales para garantizar legibilidad
+.ion-text-high-contrast {
+  color: var(--ion-text-color) !important;
+}
+
+.ion-bg-high-contrast {
+  background-color: var(--ion-background-color) !important;
+}
+
+// Clases de utilidad para textos
+.text-primary-contrast {
+  color: var(--ion-color-primary-contrast);
+}
+
+.text-secondary-contrast {
+  color: var(--ion-color-secondary-contrast);
+}
+
+.text-tertiary-contrast {
+  color: var(--ion-color-tertiary-contrast);
+}
+
+// Mejoras específicas para componentes
+ion-card {
+  --color: var(--ion-card-color);
+}
+
+ion-item {
+  --color: var(--ion-item-color);
+}
+
+ion-toolbar {
+  --color: var(--ion-color-primary-contrast);
+}
+
+// Asegurar legibilidad en botones
+ion-button {
+  --color: var(--ion-button-color, var(--ion-color-contrast));
+}

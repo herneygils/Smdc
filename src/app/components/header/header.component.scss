@@ -1,0 +1,61 @@
+.custom-header {
+  ion-toolbar {
+    --background: #ffffff;
+    --color: #000000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.rainbow-heart {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  background: linear-gradient(
+    45deg,
+    red,
+    orange,
+    yellow,
+    green,
+    blue,
+    indigo,
+    violet
+  );
+
+  -webkit-mask-image: url('/assets/img/icons/heart.svg');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+
+  mask-image: url('/assets/img/icons/heart.svg');
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+}
+
+.beating-heart {
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+}
+
+.rainbow-heart.active {
+  background: red;
+}
